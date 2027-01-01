@@ -36,7 +36,7 @@ jobs:
 
       - if: inputs.build-site
         name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           cache: pnpm
           node-version-file: .nvmrc
@@ -60,7 +60,7 @@ jobs:
 
       - if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
         name: Create issue
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d
         with:
           title: Relatório de links quebrados
           labels: 'report, automated-issue'
@@ -68,7 +68,7 @@ jobs:
 
       - if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code != 0
         name: Assign issues
-        uses: gustavofreze/auto-assign@2b04688604e1bc6649d9d75c8273b1699c413853
+        uses: gustavofreze/auto-assign@cff15e39d4bf8cb90a7ab9d6851b4a82f167179c
         with:
           assignees: '${{ vars.ASSIGNEES }}'
           github_token: '${{ secrets.GITHUB_TOKEN }}'
